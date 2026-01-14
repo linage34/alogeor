@@ -54,7 +54,10 @@ def generate_reply(prompt, prompt_language, use_google_ai, google_api_keys, queu
 
         MODEL = "models/gemini-1.5-flash"
         url = "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent"
-        headers = {"Content-Type": "application/json"}
+        headers = {
+            "Content-Type": "application/json",
+            "x-goog-api-key": google_api_key
+        }
         data = {
             "contents": [
                 {
@@ -299,4 +302,5 @@ def get_bot_info(token, queue):
     except requests.exceptions.RequestException:
         log_message(queue, f"Token...{token[-4:]} tidak valid.", "ERROR")
         return "Unknown", "0000", "UnknownID"
+
 
