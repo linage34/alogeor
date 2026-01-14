@@ -53,7 +53,7 @@ def generate_reply(prompt, prompt_language, use_google_ai, google_api_keys, queu
             ai_prompt = f"Reply to the following message in English: '{prompt}'. Make the reply a single, casual sentence like a human would say."
 
         MODEL = "models/gemini-1.5-flash"
-        url = f"https://generativelanguage.googleapis.com/v1beta/{MODEL}:generateContent?key={google_api_key}"
+        url = "https://generativelanguage.googleapis.com/v1/models/gemini-1.5-flash:generateContent"
         headers = {"Content-Type": "application/json"}
         data = {
             "contents": [
@@ -299,3 +299,4 @@ def get_bot_info(token, queue):
     except requests.exceptions.RequestException:
         log_message(queue, f"Token...{token[-4:]} tidak valid.", "ERROR")
         return "Unknown", "0000", "UnknownID"
+
